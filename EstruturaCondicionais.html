@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculando seu IMC</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: rgb(0, 0, 0);
+      background-color: rgb(255, 255, 255);
+    }
+
+    h2 {
+      color: black;
+      text-align: left;
+      font-size: 20px;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-weight: normal;
+    }
+
+    /* Estilo para o botão "Executar" */
+    #executar {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    #executar:hover {
+      background-color: #0056b3;
+    }
+
+    /* Estilo para o resultado */
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Calculadora de IMC</h1>
+  <h2>
+    O IMC (Índice de Massa Corporal) é uma forma de avaliar se o peso de uma pessoa está adequado em relação à sua altura.
+    Ele não mostra exatamente a quantidade de gordura no corpo, mas funciona como um indicador geral de saúde: ajuda a identificar se a pessoa está abaixo do peso, dentro do peso considerado saudável, com sobrepeso ou obesidade.<br><br>
+
+    👉 Ou seja: o IMC é usado como uma referência rápida para verificar possíveis riscos à saúde relacionados ao peso, mas sozinho não dá um diagnóstico completo (não considera músculos, ossos ou distribuição da gordura).<br><br>
+
+    🔹 Exemplo com atletas:<br><br>
+    Um jogador de futebol, ou um fisiculturista, pode ter bastante massa muscular.<br><br>
+    Como o músculo pesa mais que a gordura, o IMC dele pode indicar “sobrepeso” ou até “obesidade”.<br><br>
+    Na prática, esse atleta está saudável, porque a maior parte do peso vem de músculos e não de excesso de gordura.<br><br>
+    👉 Por isso o IMC é útil como primeiro indicador, mas sempre precisa ser analisado junto com outros fatores, como percentual de gordura, exames e avaliação clínica.<br><br>
+  </h2>
+
+  <form>
+    <label>Peso (Kg)</label>
+    <input type="number" id="v1" step="0.01" /><br><br>
+
+    <label>Altura (m)</label>
+    <input type="number" id="v2" step="0.01" /><br><br>
+
+    <!-- Botão estilizado como link -->
+    <a href="#" id="executar" onclick="executar()">Executar</a>
+  </form>
+
+  <!-- Área onde o resultado será exibido -->
+  <p id="resultado"></p>
+
+  <script>
+    const executar = () => {
+      const peso = parseFloat(document.getElementById("v1").value);
+      const altura = parseFloat(document.getElementById("v2").value);
+
+      if (isNaN(peso) || isNaN(altura) || altura <= 0) {
+        document.getElementById("resultado").textContent = "⚠️ Por favor, insira valores válidos.";
+        return;
+      }
+
+      const v_imc = imc(peso, altura);
+      const v_sit = situacao(v_imc);
+
+      document.getElementById("resultado").textContent = `IMC: ${v_imc.toFixed(2)} — Situação: ${v_sit}`;
+    };
+
+    const imc = (peso, altura) => peso / (altura * altura);
+
+    const situacao = (valor_imc) => {
+      if (valor_imc < 18.5)
+        return "Abaixo do peso";
+      else if (valor_imc < 25)
+        return "Peso ideal (Parabéns!)";
+      else if (valor_imc < 30)
+        return "Levemente acima do peso";
+      else if (valor_imc < 35)
+        return "Obesidade grau I";
+      else if (valor_imc < 40)
+        return "Obesidade grau II (Severa)";
+      else
+        return "Obesidade grau III (Mórbida)";
+    };
+  </script>
+</body>
+</html>
